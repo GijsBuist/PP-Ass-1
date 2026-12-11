@@ -1,5 +1,5 @@
 // Please, before you do anything else, add your names here:
-// Group:    <Group number>
+// Group:    9
 // Member 1: Gijs Laurens Marie Buist: 2130459
 // Member 2: Sanula De Silva: 2088509
 
