@@ -1,6 +1,6 @@
 // Please, before you do anything else, add your names here:
 // Group:    <Group number>
-// Member 1: <Full name 1>: <Student number 1>
+// Member 1: Gijs Laurens Marie Buist: 2130459
 // Member 2: <Full name 2>: <Student number 2>
 
 include "assignment.dfy"
