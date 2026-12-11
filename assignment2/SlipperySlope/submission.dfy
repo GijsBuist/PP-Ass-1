@@ -20,6 +20,25 @@ module Submission refines Assignment {
     // ensures F(m, n) == key
     // ensures steps <= M + N + 1
   {
-      // TODO 
+      m := 0;
+      n := N;
+      var currentValue := F(m,n);
+      steps := 1;
+      while(currentValue != key)
+      invariant exists i, j :: m <= i <= M && 0 <= j <= n && F(i, j) == key
+      invariant 0 <= m <= M
+      invariant 0 <= n <= N
+      invariant steps == m + N - n + 1
+      invariant currentValue == F(m,n)
+      decreases (M - m + 1) * (n + 1)
+      {
+        if (lte(currentValue, key)) {
+          m := m + 1;
+        } else {
+          n := n - 1;
+        }
+        currentValue := F(m,n);
+        steps := steps + 1;
+      }
   }
 }
