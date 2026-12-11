@@ -14,7 +14,7 @@ module Submission refines Assignment {
     ensures forall i :: k < i < a.Length ==> a[i] == old(a[i])
     ensures multiset(a[..]) == multiset(old(a[..]))
   {
-    var i,j := 0, k;
+    var i, j := 0, k;
     while i < j
       invariant 0 <= i && j < a.Length && i + j == k
       invariant forall t :: 0 <= t < i ==> a[t] == old(a[k - t]) && a[k-t] == old(a[t])
@@ -27,9 +27,10 @@ module Submission refines Assignment {
       a[i], a[j] := a[j], a[i];
       assert a[..] == s[i := s[j]][j := s[i]];
       assert multiset(a[..]) == multiset(s);
-      i,j := i + 1, j - 1;
+      i, j := i + 1, j - 1;
     }
   }
+
   // Index of a maximum of a[0..size).
   method IndexOfMax(a: array<int>, size: int) returns (m: int)
     requires 0  < size <= a.Length
